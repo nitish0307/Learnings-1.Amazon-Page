@@ -5,12 +5,30 @@ import { loadCart } from "../data/cart.js";
 // import '../data/cart-class.js';
 // import '../data/backend-practice.js';
 
+//we can only use await inside an async function
+//async returns a promise
+async function loadPage() {
+  await loadProductsFetch();
 
+  await new Promise((resolve) => {
+    loadCart(() => {
+      resolve();
+    }); 
+  });
+
+  renderOrderSummary();
+  renderPaymentSummary();
+}
+loadPage();
+
+
+//this uses promises.all to work with both promises simultaneously
+/*
 Promise.all([
   loadProductsFetch(),
   new Promise((resolve) => {
     loadCart(() => {
-      resolve('value2');
+      resolve();
     }); 
   })
 ]).then((values) => {
@@ -18,7 +36,10 @@ Promise.all([
   renderOrderSummary();
   renderPaymentSummary();
 });
+*/
 
+
+//this uses promises
 /*
 new Promise((resolve) => {
   loadProducts(() => {
@@ -40,6 +61,7 @@ new Promise((resolve) => {
 });
 */
  
+//this uses callback
 /*
 loadProducts(() => {
   renderOrderSummary();
