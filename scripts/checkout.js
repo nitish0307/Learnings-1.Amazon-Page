@@ -8,14 +8,18 @@ import { loadCart } from "../data/cart.js";
 //we can only use await inside an async function
 //async returns a promise
 async function loadPage() {
-  await loadProductsFetch();
+  try {
+    await loadProductsFetch();
 
-  await new Promise((resolve) => {
-    loadCart(() => {
-      resolve();
-    }); 
-  });
-
+    await new Promise((resolve) => {
+      loadCart(() => {
+        resolve();
+      }); 
+    });
+  } catch(error) {
+    console.log('Unexpected Error. Please try again later.');
+  }
+  
   renderOrderSummary();
   renderPaymentSummary();
 }
